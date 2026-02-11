@@ -1,0 +1,201 @@
+College ID,College Name,Location,Type,NIRF Ranking,Stream,JEE Advanced 2024 Rank,JEE Advanced 2023 Rank,JEE Advanced 2022 Rank,JEE Advanced 2021 Rank,JEE Advanced 2020 Rank
+1,Indian Institute of Technology Delhi,Delhi,IIT,1,Computer Science and Engineering,98,105,110,115,120
+2,Indian Institute of Technology Delhi,Delhi,IIT,1,Electrical Engineering,1800,1850,1900,1950,2000
+3,Indian Institute of Technology Delhi,Delhi,IIT,1,Mechanical Engineering,2200,2250,2300,2350,2400
+4,Indian Institute of Technology Delhi,Delhi,IIT,1,Civil Engineering,3500,3550,3600,3650,3700
+5,Indian Institute of Technology Delhi,Delhi,IIT,1,Chemical Engineering,2800,2850,2900,2950,3000
+6,Indian Institute of Technology Bombay,Mumbai,IIT,2,Computer Science and Engineering,120,125,130,135,140
+7,Indian Institute of Technology Bombay,Mumbai,IIT,2,Electrical Engineering,1600,1650,1700,1750,1800
+8,Indian Institute of Technology Bombay,Mumbai,IIT,2,Mechanical Engineering,2000,2050,2100,2150,2200
+9,Indian Institute of Technology Bombay,Mumbai,IIT,2,Aerospace Engineering,3200,3250,3300,3350,3400
+10,Indian Institute of Technology Bombay,Mumbai,IIT,2,Chemical Engineering,2600,2650,2700,2750,2800
+11,Indian Institute of Technology Madras,Chennai,IIT,3,Computer Science and Engineering,150,155,160,165,170
+12,Indian Institute of Technology Madras,Chennai,IIT,3,Electrical Engineering,1700,1750,1800,1850,1900
+13,Indian Institute of Technology Madras,Chennai,IIT,3,Mechanical Engineering,2100,2150,2200,2250,2300
+14,Indian Institute of Technology Madras,Chennai,IIT,3,Civil Engineering,3400,3450,3500,3550,3600
+15,Indian Institute of Technology Madras,Chennai,IIT,3,Biotechnology,4200,4250,4300,4350,4400
+16,Indian Institute of Technology Kanpur,Kanpur,IIT,4,Computer Science and Engineering,200,205,210,215,220
+17,Indian Institute of Technology Kanpur,Kanpur,IIT,4,Electrical Engineering,1900,1950,2000,2050,2100
+18,Indian Institute of Technology Kanpur,Kanpur,IIT,4,Mechanical Engineering,2300,2350,2400,2450,2500
+19,Indian Institute of Technology Kanpur,Kanpur,IIT,4,Aerospace Engineering,3600,3650,3700,3750,3800
+20,Indian Institute of Technology Kanpur,Kanpur,IIT,4,Materials Science,4800,4850,4900,4950,5000
+21,Indian Institute of Technology Kharagpur,Kharagpur,IIT,5,Computer Science and Engineering,220,225,230,235,240
+22,Indian Institute of Technology Kharagpur,Kharagpur,IIT,5,Electrical Engineering,2000,2050,2100,2150,2200
+23,Indian Institute of Technology Kharagpur,Kharagpur,IIT,5,Mechanical Engineering,2400,2450,2500,2550,2600
+24,Indian Institute of Technology Kharagpur,Kharagpur,IIT,5,Mining Engineering,6500,6550,6600,6650,6700
+25,Indian Institute of Technology Kharagpur,Kharagpur,IIT,5,Metallurgical Engineering,5800,5850,5900,5950,6000
+26,Indian Institute of Technology Roorkee,Roorkee,IIT,6,Computer Science and Engineering,280,285,290,295,300
+27,Indian Institute of Technology Roorkee,Roorkee,IIT,6,Civil Engineering,3800,3850,3900,3950,4000
+28,Indian Institute of Technology Roorkee,Roorkee,IIT,6,Electrical Engineering,2400,2450,2500,2550,2600
+29,Indian Institute of Technology Roorkee,Roorkee,IIT,6,Mechanical Engineering,2700,2750,2800,2850,2900
+30,Indian Institute of Technology Roorkee,Roorkee,IIT,6,Earthquake Engineering,7200,7250,7300,7350,7400
+31,Indian Institute of Technology Guwahati,Guwahati,IIT,7,Computer Science and Engineering,350,355,360,365,370
+32,Indian Institute of Technology Guwahati,Guwahati,IIT,7,Electrical Engineering,2800,2850,2900,2950,3000
+33,Indian Institute of Technology Guwahati,Guwahati,IIT,7,Mechanical Engineering,3200,3250,3300,3350,3400
+34,Indian Institute of Technology Guwahati,Guwahati,IIT,7,Civil Engineering,4500,4550,4600,4650,4700
+35,Indian Institute of Technology Guwahati,Guwahati,IIT,7,Chemical Engineering,3800,3850,3900,3950,4000
+36,National Institute of Technology Tiruchirappalli,Trichy,IIT,8,Computer Science and Engineering,4500,4550,4600,4650,4700
+37,National Institute of Technology Tiruchirappalli,Trichy,IIT,8,Electrical Engineering,8500,8550,8600,8650,8700
+38,National Institute of Technology Tiruchirappalli,Trichy,IIT,8,Mechanical Engineering,9500,9550,9600,9650,9700
+39,National Institute of Technology Tiruchirappalli,Trichy,IIT,8,Civil Engineering,12000,12050,12100,12150,12200
+40,National Institute of Technology Tiruchirappalli,Trichy,IIT,8,Electronics and Communication,7500,7550,7600,7650,7700
+41,Indian Institute of Technology Hyderabad,Hyderabad,IIT,9,Computer Science and Engineering,400,405,410,415,420
+42,Indian Institute of Technology Hyderabad,Hyderabad,IIT,9,Electrical Engineering,3000,3050,3100,3150,3200
+43,Indian Institute of Technology Hyderabad,Hyderabad,IIT,9,Mechanical Engineering,3400,3450,3500,3550,3600
+44,Indian Institute of Technology Hyderabad,Hyderabad,IIT,9,Civil Engineering,4800,4850,4900,4950,5000
+45,Indian Institute of Technology Hyderabad,Hyderabad,IIT,9,Biomedical Engineering,5500,5550,5600,5650,5700
+46,Delhi Technological University,Delhi,IIT,10,Computer Science and Engineering,5200,5250,5300,5350,5400
+47,Delhi Technological University,Delhi,IIT,10,Electrical Engineering,9500,9550,9600,9650,9700
+48,Delhi Technological University,Delhi,IIT,10,Mechanical Engineering,10500,10550,10600,10650,10700
+49,Delhi Technological University,Delhi,IIT,10,Civil Engineering,13500,13550,13600,13650,13700
+50,Delhi Technological University,Delhi,IIT,10,Information Technology,6800,6850,6900,6950,7000
+51,National Institute of Technology Rourkela,Rourkela,IIT,11,Computer Science and Engineering,4800,4850,4900,4950,5000
+52,National Institute of Technology Rourkela,Rourkela,IIT,11,Electrical Engineering,9000,9050,9100,9150,9200
+53,National Institute of Technology Rourkela,Rourkela,IIT,11,Mechanical Engineering,10000,10050,10100,10150,10200
+54,National Institute of Technology Rourkela,Rourkela,IIT,11,Mining Engineering,18000,18050,18100,18150,18200
+55,National Institute of Technology Rourkela,Rourkela,IIT,11,Metallurgical Engineering,15500,15550,15600,15650,15700
+56,Indian Institute of Technology Indore,Indore,IIT,12,Computer Science and Engineering,380,385,390,395,400
+57,Indian Institute of Technology Indore,Indore,IIT,12,Electrical Engineering,3200,3250,3300,3350,3400
+58,Indian Institute of Technology Indore,Indore,IIT,12,Mechanical Engineering,3600,3650,3700,3750,3800
+59,Indian Institute of Technology Indore,Indore,IIT,12,Civil Engineering,5000,5050,5100,5150,5200
+60,Indian Institute of Technology Indore,Indore,IIT,12,Computer Science and Engineering,380,385,390,395,400
+61,National Institute of Technology Warangal,Warangal,IIT,13,Computer Science and Engineering,5500,5550,5600,5650,5700
+62,National Institute of Technology Warangal,Warangal,IIT,13,Electrical Engineering,9800,9850,9900,9950,10000
+63,National Institute of Technology Warangal,Warangal,IIT,13,Mechanical Engineering,10800,10850,10900,10950,11000
+64,National Institute of Technology Warangal,Warangal,IIT,13,Civil Engineering,14000,14050,14100,14150,14200
+65,National Institute of Technology Warangal,Warangal,IIT,13,Electronics and Communication,8200,8250,8300,8350,8400
+66,Vellore Institute of Technology,Vellore,Private,14,Computer Science and Engineering,6500,6550,6600,6650,6700
+67,Vellore Institute of Technology,Vellore,Private,14,Electrical Engineering,11500,11550,11600,11650,11700
+68,Vellore Institute of Technology,Vellore,Private,14,Mechanical Engineering,12500,12550,12600,12650,12700
+69,Vellore Institute of Technology,Vellore,Private,14,Civil Engineering,16000,16050,16100,16150,16200
+70,Vellore Institute of Technology,Vellore,Private,14,Information Technology,7800,7850,7900,7950,8000
+71,Indian Institute of Technology (BHU) Varanasi,Varanasi,IIT,15,Computer Science and Engineering,420,425,430,435,440
+72,Indian Institute of Technology (BHU) Varanasi,Varanasi,IIT,15,Electrical Engineering,3400,3450,3500,3550,3600
+73,Indian Institute of Technology (BHU) Varanasi,Varanasi,IIT,15,Mechanical Engineering,3800,3850,3900,3950,4000
+74,Indian Institute of Technology (BHU) Varanasi,Varanasi,IIT,15,Mining Engineering,7500,7550,7600,7650,7700
+75,Indian Institute of Technology (BHU) Varanasi,Varanasi,IIT,15,Pharmaceutical Engineering,6200,6250,6300,6350,6400
+76,National Institute of Technology Karnataka,Surathkal,IIT,16,Computer Science and Engineering,5800,5850,5900,5950,6000
+77,National Institute of Technology Karnataka,Surathkal,IIT,16,Electrical Engineering,10200,10250,10300,10350,10400
+78,National Institute of Technology Karnataka,Surathkal,IIT,16,Mechanical Engineering,11200,11250,11300,11350,11400
+79,National Institute of Technology Karnataka,Surathkal,IIT,16,Civil Engineering,14500,14550,14600,14650,14700
+80,National Institute of Technology Karnataka,Surathkal,IIT,16,Computer Science and Engineering,5800,5850,5900,5950,6000
+81,Indian Institute of Technology Jodhpur,Jodhpur,IIT,17,Computer Science and Engineering,460,465,470,475,480
+82,Indian Institute of Technology Jodhpur,Jodhpur,IIT,17,Electrical Engineering,3600,3650,3700,3750,3800
+83,Indian Institute of Technology Jodhpur,Jodhpur,IIT,17,Mechanical Engineering,4000,4050,4100,4150,4200
+84,Indian Institute of Technology Jodhpur,Jodhpur,IIT,17,Civil Engineering,5200,5250,5300,5350,5400
+85,Indian Institute of Technology Jodhpur,Jodhpur,IIT,17,Computer Science and Engineering,460,465,470,475,480
+86,PSG College of Technology,Coimbatore,IIT,18,Computer Science and Engineering,7200,7250,7300,7350,7400
+87,PSG College of Technology,Coimbatore,IIT,18,Electrical Engineering,12500,12550,12600,12650,12700
+88,PSG College of Technology,Coimbatore,IIT,18,Mechanical Engineering,13500,13550,13600,13650,13700
+89,PSG College of Technology,Coimbatore,IIT,18,Civil Engineering,17000,17050,17100,17150,17200
+90,PSG College of Technology,Coimbatore,IIT,18,Information Technology,8500,8550,8600,8650,8700
+91,Indian Institute of Technology Ropar,Ropar,IIT,19,Computer Science and Engineering,500,505,510,515,520
+92,Indian Institute of Technology Ropar,Ropar,IIT,19,Electrical Engineering,3800,3850,3900,3950,4000
+93,Indian Institute of Technology Ropar,Ropar,IIT,19,Mechanical Engineering,4200,4250,4300,4350,4400
+94,Indian Institute of Technology Ropar,Ropar,IIT,19,Civil Engineering,5400,5450,5500,5550,5600
+95,Indian Institute of Technology Ropar,Ropar,IIT,19,Computer Science and Engineering,500,505,510,515,520
+96,National Institute of Technology Calicut,Calicut,IIT,20,Computer Science and Engineering,6200,6250,6300,6350,6400
+97,National Institute of Technology Calicut,Calicut,IIT,20,Electrical Engineering,10800,10850,10900,10950,11000
+98,National Institute of Technology Calicut,Calicut,IIT,20,Mechanical Engineering,11800,11850,11900,11950,12000
+99,National Institute of Technology Calicut,Calicut,IIT,20,Civil Engineering,15000,15050,15100,15150,15200
+100,National Institute of Technology Calicut,Calicut,IIT,20,Electronics and Communication,8800,8850,8900,8950,9000
+101,Indian Institute of Technology Gandhinagar,Gandhinagar,IIT,21,Computer Science and Engineering,550,555,560,565,570
+102,Indian Institute of Technology Gandhinagar,Gandhinagar,IIT,21,Electrical Engineering,4000,4050,4100,4150,4200
+103,Indian Institute of Technology Gandhinagar,Gandhinagar,IIT,21,Mechanical Engineering,4400,4450,4500,4550,4600
+104,Indian Institute of Technology Gandhinagar,Gandhinagar,IIT,21,Civil Engineering,5600,5650,5700,5750,5800
+105,Indian Institute of Technology Gandhinagar,Gandhinagar,IIT,21,Chemical Engineering,4800,4850,4900,4950,5000
+106,Indian Institute of Technology Bhubaneswar,Bhubaneswar,IIT,22,Computer Science and Engineering,600,605,610,615,620
+107,Indian Institute of Technology Bhubaneswar,Bhubaneswar,IIT,22,Electrical Engineering,4200,4250,4300,4350,4400
+108,Indian Institute of Technology Bhubaneswar,Bhubaneswar,IIT,22,Mechanical Engineering,4600,4650,4700,4750,4800
+109,Indian Institute of Technology Bhubaneswar,Bhubaneswar,IIT,22,Civil Engineering,5800,5850,5900,5950,6000
+110,Indian Institute of Technology Bhubaneswar,Bhubaneswar,IIT,22,Metallurgical Engineering,5200,5250,5300,5350,5400
+111,Indian Institute of Technology Mandi,Mandi,IIT,23,Computer Science and Engineering,650,655,660,665,670
+112,Indian Institute of Technology Mandi,Mandi,IIT,23,Electrical Engineering,4400,4450,4500,4550,4600
+113,Indian Institute of Technology Mandi,Mandi,IIT,23,Mechanical Engineering,4800,4850,4900,4950,5000
+114,Indian Institute of Technology Mandi,Mandi,IIT,23,Civil Engineering,6000,6050,6100,6150,6200
+115,Indian Institute of Technology Mandi,Mandi,IIT,23,Computer Science and Engineering,650,655,660,665,670
+116,Indian Institute of Technology Patna,Patna,IIT,24,Computer Science and Engineering,700,705,710,715,720
+117,Indian Institute of Technology Patna,Patna,IIT,24,Electrical Engineering,4600,4650,4700,4750,4800
+118,Indian Institute of Technology Patna,Patna,IIT,24,Mechanical Engineering,5000,5050,5100,5150,5200
+119,Indian Institute of Technology Patna,Patna,IIT,24,Civil Engineering,6200,6250,6300,6350,6400
+120,Indian Institute of Technology Patna,Patna,IIT,24,Computer Science and Engineering,700,705,710,715,720
+121,Indian Institute of Technology Jammu,Jammu,IIT,25,Computer Science and Engineering,750,755,760,765,770
+122,Indian Institute of Technology Jammu,Jammu,IIT,25,Electrical Engineering,4800,4850,4900,4950,5000
+123,Indian Institute of Technology Jammu,Jammu,IIT,25,Mechanical Engineering,5200,5250,5300,5350,5400
+124,Indian Institute of Technology Jammu,Jammu,IIT,25,Civil Engineering,6400,6450,6500,6550,6600
+125,Indian Institute of Technology Jammu,Jammu,IIT,25,Chemical Engineering,5600,5650,5700,5750,5800
+126,Indian Institute of Technology Palakkad,Palakkad,IIT,26,Computer Science and Engineering,800,805,810,815,820
+127,Indian Institute of Technology Palakkad,Palakkad,IIT,26,Electrical Engineering,5000,5050,5100,5150,5200
+128,Indian Institute of Technology Palakkad,Palakkad,IIT,26,Mechanical Engineering,5400,5450,5500,5550,5600
+129,Indian Institute of Technology Palakkad,Palakkad,IIT,26,Civil Engineering,6600,6650,6700,6750,6800
+130,Indian Institute of Technology Palakkad,Palakkad,IIT,26,Computer Science and Engineering,800,805,810,815,820
+131,Indian Institute of Technology Tirupati,Tirupati,IIT,27,Computer Science and Engineering,850,855,860,865,870
+132,Indian Institute of Technology Tirupati,Tirupati,IIT,27,Electrical Engineering,5200,5250,5300,5350,5400
+133,Indian Institute of Technology Tirupati,Tirupati,IIT,27,Mechanical Engineering,5600,5650,5700,5750,5800
+134,Indian Institute of Technology Tirupati,Tirupati,IIT,27,Civil Engineering,6800,6850,6900,6950,7000
+135,Indian Institute of Technology Tirupati,Tirupati,IIT,27,Computer Science and Engineering,850,855,860,865,870
+136,Indian Institute of Technology Bhilai,Bhilai,IIT,28,Computer Science and Engineering,900,905,910,915,920
+137,Indian Institute of Technology Bhilai,Bhilai,IIT,28,Electrical Engineering,5400,5450,5500,5550,5600
+138,Indian Institute of Technology Bhilai,Bhilai,IIT,28,Mechanical Engineering,5800,5850,5900,5950,6000
+139,Indian Institute of Technology Bhilai,Bhilai,IIT,28,Civil Engineering,7000,7050,7100,7150,7200
+140,Indian Institute of Technology Bhilai,Bhilai,IIT,28,Computer Science and Engineering,900,905,910,915,920
+141,Indian Institute of Technology Dharwad,Dharwad,IIT,29,Computer Science and Engineering,950,955,960,965,970
+142,Indian Institute of Technology Dharwad,Dharwad,IIT,29,Electrical Engineering,5600,5650,5700,5750,5800
+143,Indian Institute of Technology Dharwad,Dharwad,IIT,29,Mechanical Engineering,6000,6050,6100,6150,6200
+144,Indian Institute of Technology Dharwad,Dharwad,IIT,29,Civil Engineering,7200,7250,7300,7350,7400
+145,Indian Institute of Technology Dharwad,Dharwad,IIT,29,Computer Science and Engineering,950,955,960,965,970
+146,Indian Institute of Technology Goa,Goa,IIT,30,Computer Science and Engineering,1000,1005,1010,1015,1020
+147,Indian Institute of Technology Goa,Goa,IIT,30,Electrical Engineering,5800,5850,5900,5950,6000
+148,Indian Institute of Technology Goa,Goa,IIT,30,Mechanical Engineering,6200,6250,6300,6350,6400
+149,Indian Institute of Technology Goa,Goa,IIT,30,Civil Engineering,7400,7450,7500,7550,7600
+150,Indian Institute of Technology Goa,Goa,IIT,30,Computer Science and Engineering,1000,1005,1010,1015,1020
+151,National Institute of Technology Delhi,Delhi,IIT,31,Computer Science and Engineering,6800,6850,6900,6950,7000
+152,National Institute of Technology Delhi,Delhi,IIT,31,Electrical Engineering,11200,11250,11300,11350,11400
+153,National Institute of Technology Delhi,Delhi,IIT,31,Mechanical Engineering,12200,12250,12300,12350,12400
+154,National Institute of Technology Delhi,Delhi,IIT,31,Civil Engineering,15500,15550,15600,15650,15700
+155,National Institute of Technology Delhi,Delhi,IIT,31,Information Technology,8200,8250,8300,8350,8400
+156,National Institute of Technology Patna,Patna,IIT,32,Computer Science and Engineering,7200,7250,7300,7350,7400
+157,National Institute of Technology Patna,Patna,IIT,32,Electrical Engineering,11800,11850,11900,11950,12000
+158,National Institute of Technology Patna,Patna,IIT,32,Mechanical Engineering,12800,12850,12900,12950,13000
+159,National Institute of Technology Patna,Patna,IIT,32,Civil Engineering,16200,16250,16300,16350,16400
+160,National Institute of Technology Patna,Patna,IIT,32,Electronics and Communication,8800,8850,8900,8950,9000
+161,National Institute of Technology Silchar,Silchar,IIT,33,Computer Science and Engineering,7800,7850,7900,7950,8000
+162,National Institute of Technology Silchar,Silchar,IIT,33,Electrical Engineering,12500,12550,12600,12650,12700
+163,National Institute of Technology Silchar,Silchar,IIT,33,Mechanical Engineering,13500,13550,13600,13650,13700
+164,National Institute of Technology Silchar,Silchar,IIT,33,Civil Engineering,17000,17050,17100,17150,17200
+165,National Institute of Technology Silchar,Silchar,IIT,33,Computer Science and Engineering,7800,7850,7900,7950,8000
+166,National Institute of Technology Meghalaya,Meghalaya,IIT,34,Computer Science and Engineering,8500,8550,8600,8650,8700
+167,National Institute of Technology Meghalaya,Meghalaya,IIT,34,Electrical Engineering,13500,13550,13600,13650,13700
+168,National Institute of Technology Meghalaya,Meghalaya,IIT,34,Mechanical Engineering,14500,14550,14600,14650,14700
+169,National Institute of Technology Meghalaya,Meghalaya,IIT,34,Civil Engineering,18000,18050,18100,18150,18200
+170,National Institute of Technology Meghalaya,Meghalaya,IIT,34,Computer Science and Engineering,8500,8550,8600,8650,8700
+171,National Institute of Technology Nagaland,Nagaland,IIT,35,Computer Science and Engineering,9200,9250,9300,9350,9400
+172,National Institute of Technology Nagaland,Nagaland,IIT,35,Electrical Engineering,14200,14250,14300,14350,14400
+173,National Institute of Technology Nagaland,Nagaland,IIT,35,Mechanical Engineering,15200,15250,15300,15350,15400
+174,National Institute of Technology Nagaland,Nagaland,IIT,35,Civil Engineering,18800,18850,18900,18950,19000
+175,National Institute of Technology Nagaland,Nagaland,IIT,35,Computer Science and Engineering,9200,9250,9300,9350,9400
+176,Birla Institute of Technology and Science Pilani,Pilani,Private,36,Computer Science and Engineering,5800,5850,5900,5950,6000
+177,Birla Institute of Technology and Science Pilani,Pilani,Private,36,Electrical Engineering,9800,9850,9900,9950,10000
+178,Birla Institute of Technology and Science Pilani,Pilani,Private,36,Mechanical Engineering,10800,10850,10900,10950,11000
+179,Birla Institute of Technology and Science Pilani,Pilani,Private,36,Civil Engineering,14000,14050,14100,14150,14200
+180,Birla Institute of Technology and Science Pilani,Pilani,Private,36,Chemical Engineering,12000,12050,12100,12150,12200
+181,International Institute of Information Technology Hyderabad,Hyderabad,Private,37,Computer Science and Engineering,4200,4250,4300,4350,4400
+182,International Institute of Information Technology Hyderabad,Hyderabad,Private,37,Electronics and Communication,6800,6850,6900,6950,7000
+183,International Institute of Information Technology Hyderabad,Hyderabad,Private,37,Computer Science and Engineering,4200,4250,4300,4350,4400
+184,International Institute of Information Technology Hyderabad,Hyderabad,Private,37,Computer Science and Engineering,4200,4250,4300,4350,4400
+185,International Institute of Information Technology Hyderabad,Hyderabad,Private,37,Computer Science and Engineering,4200,4250,4300,4350,4400
+186,Thapar Institute of Engineering and Technology,Patiala,Private,38,Computer Science and Engineering,7200,7250,7300,7350,7400
+187,Thapar Institute of Engineering and Technology,Patiala,Private,38,Electrical Engineering,11800,11850,11900,11950,12000
+188,Thapar Institute of Engineering and Technology,Patiala,Private,38,Mechanical Engineering,12800,12850,12900,12950,13000
+189,Thapar Institute of Engineering and Technology,Patiala,Private,38,Civil Engineering,16200,16250,16300,16350,16400
+190,Thapar Institute of Engineering and Technology,Patiala,Private,38,Chemical Engineering,14200,14250,14300,14350,14400
+191,Manipal Institute of Technology,Manipal,Private,39,Computer Science and Engineering,7800,7850,7900,7950,8000
+192,Manipal Institute of Technology,Manipal,Private,39,Electrical Engineering,12500,12550,12600,12650,12700
+193,Manipal Institute of Technology,Manipal,Private,39,Mechanical Engineering,13500,13550,13600,13650,13700
+194,Manipal Institute of Technology,Manipal,Private,39,Civil Engineering,17000,17050,17100,17150,17200
+195,Manipal Institute of Technology,Manipal,Private,39,Biotechnology,15200,15250,15300,15350,15400
+196,Amrita Vishwa Vidyapeetham,Coimbatore,Private,40,Computer Science and Engineering,8500,8550,8600,8650,8700
+197,Amrita Vishwa Vidyapeetham,Coimbatore,Private,40,Electrical Engineering,13500,13550,13600,13650,13700
+198,Amrita Vishwa Vidyapeetham,Coimbatore,Private,40,Mechanical Engineering,14500,14550,14600,14650,14700
+199,Amrita Vishwa Vidyapeetham,Coimbatore,Private,40,Civil Engineering,18000,18050,18100,18150,18200
+200,Amrita Vishwa Vidyapeetham,Coimbatore,Private,40,Electronics and Communication,9800,9850,9900,9950,10000
