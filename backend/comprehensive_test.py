@@ -13,7 +13,14 @@ def test_prediction_scenario(rank, college_types, description):
     print(f"\n=== Testing: {description} ===")
     print(f"Rank: {rank}, College Types: {college_types}")
 
-    input_data = {'jee_mains_rank': rank, 'preferred_college_types': college_types}
+    # category not provided by original script; defaulting to GEN in backend.
+    # Explicitly set GEN to match cutoff category choice defaults.
+    input_data = {
+        'jee_mains_rank': rank,
+        'preferred_college_types': college_types,
+        'category': 'GEN'
+    }
+
 
     colleges = College.objects.all()
     cutoff_data = CutoffData.objects.all()
@@ -75,6 +82,7 @@ def run_comprehensive_tests():
     passed = 0
     total = len(test_cases)
 
+
     for rank, college_types, description in test_cases:
         if test_prediction_scenario(rank, college_types, description):
             passed += 1
@@ -86,7 +94,7 @@ def run_comprehensive_tests():
     if passed == total:
         print("✅ All tests passed!")
     else:
-        print("❌ Some tests failed")
+        print("Some tests failed")
 
     return passed == total
 

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import College, CutoffData, PredictionModel
+from .models import College, CutoffData, PredictionModel, UserProfile
 
 class CollegeSerializer(serializers.ModelSerializer):
     class Meta:
@@ -47,6 +47,14 @@ class PredictionResultSerializer(serializers.Serializer):
     current_cutoff = serializers.IntegerField()
     rank_difference = serializers.IntegerField()
     exam_type = serializers.CharField()
+
+class FullProfileSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(source='user.username', read_only=True)
+    email = serializers.CharField(source='user.email', read_only=True)
+
+    class Meta:
+        model = UserProfile
+        fields = ['first_name', 'last_name', 'phone', 'role', 'image', 'username', 'email']
 
 class PredictionModelSerializer(serializers.ModelSerializer):
     class Meta:

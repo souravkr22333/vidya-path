@@ -65,6 +65,18 @@ def map_category(type_val, college_name):
     else:
         return 'OTHER'
 
+def map_quota_to_category(quota):
+    """Map CSV quota to category field (GEN, OBC, SC, ST, EWS, PwD)"""
+    quota_mapping = {
+        'General': 'GEN',
+        'OBC': 'OBC',
+        'SC': 'SC',
+        'ST': 'ST',
+        'EWS': 'EWS',
+        'PwD': 'PwD',
+    }
+    return quota_mapping.get(quota, 'GEN')  # Default to GEN
+
 def map_exam_type(college_name):
     """Determine exam type based on college name"""
     if 'Indian Institute of Technology' in college_name or 'IIT' in college_name:
@@ -115,17 +127,21 @@ def import_college_data(csv_file_path):
                 # Import cutoff data for each year
                 years = ['2021', '2022', '2023', '2024', '2025']
                 exam_type = map_exam_type(college_name)
+                
+                # Map quota from CSV to category
+                cutoff_category = map_quota_to_category(quota)
 
                 for year in years:
                     cutoff_col = f'cutoff_{year}'
                     if cutoff_col in row and pd.notna(row[cutoff_col]):
                         closing_rank = int(row[cutoff_col])
 
-                        # Create cutoff data
+                        # Create cutoff data with category
                         cutoff, cutoff_created = CutoffData.objects.get_or_create(
                             college=college,
                             year=int(year),
                             exam_type=exam_type,
+                            category=cutoff_category,
                             defaults={
                                 'closing_rank': closing_rank,
                             }

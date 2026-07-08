@@ -2,7 +2,7 @@ from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.db.models import Q
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
@@ -13,8 +13,10 @@ from .serializers import (
     CollegeSerializer,
     CutoffDataSerializer,
     PredictionInputSerializer,
-    PredictionResultSerializer
+    PredictionResultSerializer,
+    FullProfileSerializer
 )
+from .models import College, CutoffData, UserProfile
 from .ml_model import CollegePredictor
 import json
 
@@ -57,8 +59,11 @@ class PredictCollegesView(APIView):
             # Use ML model for prediction if available, fallback to rule-based
             try:
                 predictor = CollegePredictor()
-                predictor.load_model('backend/models/college_predictor_model.joblib')
+                predictor.load_model('college_predictor_model.joblib')
                 results = predictor.predict_admission_probability(input_data, colleges, cutoff_data)
+                # If ML returns empty, fallback to rule-based.
+                if not results:
+                    results = self.predict_admission_chances(input_data, colleges, cutoff_data)
             except Exception as e:
                 print(f"ML model prediction failed: {e}, using rule-based approach")
                 results = self.predict_admission_chances(input_data, colleges, cutoff_data)
@@ -71,23 +76,58 @@ class PredictCollegesView(APIView):
         """Improved prediction logic based on historical cutoffs and trends"""
         jee_mains_rank = input_data.get('jee_mains_rank')
         jee_advanced_rank = input_data.get('jee_advanced_rank')
-        category = input_data.get('category', 'GEN')
+        user_category = input_data.get('category', 'GEN')
+        
+        # Map frontend category to database category
+        category_mapping = {
+            'GEN': 'GEN',
+            'GENERAL': 'GEN',
+            'OBC': 'OBC',
+            'SC': 'SC',
+            'ST': 'ST',
+            'EWS': 'EWS',
+            'PWD': 'PwD',
+            'PwD': 'PwD',
+        }
+        cutoff_category = category_mapping.get(user_category.upper() if user_category else 'GEN', 'GEN')
+        
         preferred_branches = input_data.get('preferred_branches', [])
         preferred_college_types = input_data.get('preferred_college_types', [])
 
-        # Determine which rank to use
-        # If NIT is selected, prioritize JEE Mains rank
-        if 'NIT' in preferred_college_types and jee_mains_rank:
+        # Borrow cutoff-bearing categories if requested categories don't exist in DB cutoffs.
+        # Current dataset contains only: IIT (ADVANCED) and NIT (MAINS).
+        # So map IIIT/PRIVATE -> NIT to avoid empty results.
+        if preferred_college_types:
+            type_map = {
+                'IIIT': 'NIT',
+                'PRIVATE': 'NIT',
+                'GFTI': 'NIT',
+                'STATE': 'NIT',
+            }
+            preferred_college_types = [type_map.get(t, t) for t in preferred_college_types]
+
+
+        # Determine which rank to use and which exam_type cutoffs to apply.
+        # Your DB diagnostics show:
+        # - MAINS cutoffs exist only for NITs
+        # - IIT/IIIT/PRIVATE cutoffs exist only for ADVANCED
+        # So if user requested college types that have no MAINS cutoffs, switch to ADVANCED.
+        if jee_mains_rank:
             rank = jee_mains_rank
+            requested_types = set(preferred_college_types or [])
+            # if nothing requested, default to MAINS
             exam_type = 'MAINS'
+            if requested_types and not cutoff_data.filter(exam_type='MAINS', college__category__in=requested_types).exists():
+                exam_type = 'ADVANCED'
         elif jee_advanced_rank:
             rank = jee_advanced_rank
             exam_type = 'ADVANCED'
-        elif jee_mains_rank:
-            rank = jee_mains_rank
-            exam_type = 'MAINS'
         else:
             return []
+
+
+
+
 
         results = []
 
@@ -99,14 +139,38 @@ class PredictCollegesView(APIView):
             if preferred_college_types and college.category not in preferred_college_types:
                 continue
 
-            # Get cutoff data for this college and exam type
+
+            # Get cutoff data for this college and exam type.
+            # Some datasets may not have rows for the exact category mapping (e.g., GEN vs GENERAL).
+            # If category-specific cutoffs are missing, fall back to the broadest available category.
             college_cutoffs = cutoff_data.filter(
                 college=college,
-                exam_type=exam_type
+                exam_type=exam_type,
+                category=cutoff_category
             ).order_by('-year')
+
+            # If there are no cutoffs for the chosen exam_type, try the other exam_type.
+            if not college_cutoffs.exists():
+                alt_exam_type = 'ADVANCED' if exam_type == 'MAINS' else 'MAINS'
+                college_cutoffs = cutoff_data.filter(
+                    college=college,
+                    exam_type=alt_exam_type,
+                    category=cutoff_category
+                ).order_by('-year')
+
+
+            if not college_cutoffs.exists():
+                # Fallback order: GEN -> OBC -> SC -> ST -> EWS -> PwD
+                fallback_categories = ['GEN', 'OBC', 'SC', 'ST', 'EWS', 'PwD']
+                college_cutoffs = cutoff_data.filter(
+                    college=college,
+                    exam_type=exam_type,
+                    category__in=fallback_categories
+                ).order_by('-year')
 
             if not college_cutoffs.exists():
                 continue
+
 
             # Get latest cutoff (avg cutoff rank)
             latest_cutoff = college_cutoffs.first()
@@ -159,6 +223,9 @@ class PredictCollegesView(APIView):
                 confidence *= 0.9
             elif college.category in ['NIT', 'IIIT']:
                 confidence *= 1.05
+            elif college.category == 'PRIVATE':
+                confidence *= 1.1
+
 
             results.append({
                 'college_name': college.name,
@@ -173,25 +240,23 @@ class PredictCollegesView(APIView):
                 'exam_type': exam_type
             })
 
-        # Filter to include all chances, but prioritize better ones
-        # If no good chances, include low chances for high ranks
-        good_chances = [result for result in results if result['predicted_chance'] in ['Very High', 'High', 'Medium']]
-        low_chances = [result for result in results if result['predicted_chance'] in ['Low', 'Very Low']]
+        # Filter to show only Medium, High, Very High chances
+        filtered_results = [r for r in results if r['predicted_chance'] in ['Very High', 'High', 'Medium']]
 
-        if good_chances:
-            filtered_results = good_chances
-        else:
-            # For high ranks, show colleges with low chances
-            filtered_results = low_chances[:10]  # Limit to 10 low chance colleges
+        # If no good chances, still show some low chance colleges
+        if not filtered_results:
+            filtered_results = results[:10]
 
-        # Remove duplicates by college_name and branch, keeping the one with highest confidence
-        unique_results = {}
-        for result in filtered_results:
-            key = f"{result['college_name']}-{result['branch']}"
-            if key not in unique_results or result['prediction_confidence'] > unique_results[key]['prediction_confidence']:
-                unique_results[key] = result
+        # If everything is empty for some reason, return what we have (or empty).
+        if not filtered_results and not results:
+            return []
 
-        deduplicated_results = list(unique_results.values())
+
+
+        # Don't deduplicate - show all college-branch combinations
+
+        # This ensures same college+branch shows same cutoff
+        deduplicated_results = filtered_results[:50]
 
         # Define order for categories and branches to group results
         category_order = {'IIT': 1, 'NIT': 2, 'IIIT': 3, 'GFTI': 4, 'STATE': 5, 'PRIVATE': 6}
@@ -357,9 +422,13 @@ class RegisterView(APIView):
         username = request.data.get('username')
         email = request.data.get('email')
         password = request.data.get('password')
+        role = request.data.get('role')
 
         if not username or not email or not password:
-            return Response({'error': 'Username, email, and password are required'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'Username, email, password, and role are required'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if role not in ['class_12', 'counselling']:
+            return Response({'error': 'Invalid role. Must be "class_12" or "counselling"'}, status=status.HTTP_400_BAD_REQUEST)
 
         if User.objects.filter(username=username).exists():
             return Response({'error': 'Username already exists'}, status=status.HTTP_400_BAD_REQUEST)
@@ -368,13 +437,15 @@ class RegisterView(APIView):
             return Response({'error': 'Email already exists'}, status=status.HTTP_400_BAD_REQUEST)
 
         user = User.objects.create_user(username=username, email=email, password=password)
+        UserProfile.objects.create(user=user, role=role)
         token = AuthToken.objects.create(user)
 
         return Response({
             'user': {
                 'id': user.id,
                 'username': user.username,
-                'email': user.email
+                'email': user.email,
+                'role': role
             },
             'token': token[1]
         }, status=status.HTTP_201_CREATED)
@@ -400,7 +471,8 @@ class LoginView(KnoxLoginView):
             'user': {
                 'id': user.id,
                 'username': user.username,
-                'email': user.email
+                'email': user.email,
+                'role': user.userprofile.role
             },
             'token': login_response.data['token']
         })
@@ -414,15 +486,30 @@ def logout_view(request):
     except:
         return Response({'error': 'Invalid token'}, status=status.HTTP_400_BAD_REQUEST)
 
-@api_view(['GET'])
+@api_view(['GET', 'PUT'])
+@permission_classes([IsAuthenticated])
 def user_profile(request):
-    """Get current user profile"""
+    """Get/Update current user profile"""
     user = request.user
-    return Response({
-        'id': user.id,
-        'username': user.username,
-        'email': user.email
-    })
+    try:
+        profile = UserProfile.objects.get(user=user)
+    except UserProfile.DoesNotExist:
+        profile = UserProfile.objects.create(user=user)
+
+    if request.method == 'GET':
+        serializer = FullProfileSerializer(profile)
+        return Response(serializer.data)
+    elif request.method == 'PUT':
+        serializer = FullProfileSerializer(profile, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            # Update user first/last name if provided
+            user.first_name = serializer.validated_data.get('first_name', user.first_name)
+            user.last_name = serializer.validated_data.get('last_name', user.last_name)
+            user.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
 
 @api_view(['POST'])
 def train_model(request):

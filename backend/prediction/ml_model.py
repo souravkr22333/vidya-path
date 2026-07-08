@@ -178,8 +178,22 @@ class CollegePredictor:
         """Predict admission probability for given rank and colleges"""
         jee_mains_rank = input_data.get('jee_mains_rank')
         jee_advanced_rank = input_data.get('jee_advanced_rank')
+        user_category = input_data.get('category', 'GEN')
         preferred_branches = input_data.get('preferred_branches', [])
         preferred_college_types = input_data.get('preferred_college_types', [])
+        
+        # Map frontend category to database category
+        category_mapping = {
+            'GEN': 'GEN',
+            'GENERAL': 'GEN',
+            'OBC': 'OBC',
+            'SC': 'SC',
+            'ST': 'ST',
+            'EWS': 'EWS',
+            'PWD': 'PwD',
+            'PwD': 'PwD',
+        }
+        cutoff_category = category_mapping.get(user_category.upper() if user_category else 'GEN', 'GEN')
 
         # Determine which rank to use
         if jee_advanced_rank:
@@ -191,31 +205,53 @@ class CollegePredictor:
         else:
             return []
 
-        current_year = 2024
         results = []
 
+        fallback_categories = ['GEN', 'OBC', 'SC', 'ST', 'EWS', 'PwD']
+
         for college in colleges:
-            # Filter by ypreferences
+            # Filter by preferences
             if preferred_branches and college.branch not in preferred_branches:
                 continue
             # Include all college types unless specified
             if preferred_college_types and college.category not in preferred_college_types:
                 continue
-            # Get latest cutoff for this college
+
+            # Robust cutoff lookup with fallbacks (category -> other exam_type -> broad categories)
             latest_cutoff = cutoff_data.filter(
                 college=college,
-                exam_type=exam_type
+                exam_type=exam_type,
+                category=cutoff_category
             ).order_by('-year').first()
+
+            if not latest_cutoff:
+                # Try alternate exam_type
+                alt_exam_type = 'ADVANCED' if exam_type == 'MAINS' else 'MAINS'
+                latest_cutoff = cutoff_data.filter(
+                    college=college,
+                    exam_type=alt_exam_type,
+                    category=cutoff_category
+                ).order_by('-year').first()
+
+            if not latest_cutoff:
+                # Try fallback categories
+                latest_cutoff = cutoff_data.filter(
+                    college=college,
+                    exam_type=exam_type,
+                    category__in=fallback_categories
+                ).order_by('-year').first()
 
             if not latest_cutoff:
                 continue
 
-            # Get previous year cutoff for trend analysis
             prev_cutoff = cutoff_data.filter(
                 college=college,
                 exam_type=exam_type,
                 year=latest_cutoff.year-1
             ).first()
+
+            current_year = latest_cutoff.year
+
 
             rank_diff = 0
             if prev_cutoff:
@@ -238,22 +274,27 @@ class CollegePredictor:
             features['year_factor'] = (features['year'] - 2022) / (2024 - 2022) if 2024 != 2022 else 0
 
             # Encode categorical features
-            encoded_features = []
+            encoded_features_dict = {}
             for feature in self.features:
                 if feature in self.label_encoders:
                     try:
                         encoded_value = self.label_encoders[feature].transform([features[feature]])[0]
-                        encoded_features.append(encoded_value)
+                        encoded_features_dict[feature] = encoded_value
                     except ValueError:
                         # Handle unseen categories
-                        encoded_features.append(0)
+                        encoded_features_dict[feature] = 0
                 else:
-                    encoded_features.append(features[feature])
+                    encoded_features_dict[feature] = features[feature]
+
+            # Create DataFrame for feature selection
+            features_df = pd.DataFrame([encoded_features_dict])
 
             # Apply feature selection and polynomial features if available
             if self.feature_selector and self.poly_features:
-                encoded_features = self.feature_selector.transform([encoded_features])
+                encoded_features = self.feature_selector.transform(features_df)
                 encoded_features = self.poly_features.transform(encoded_features)
+            else:
+                encoded_features = features_df.values
 
             # Scale features
             if self.scaler:
@@ -264,11 +305,21 @@ class CollegePredictor:
             # Predict expected cutoff rank
             try:
                 predicted_cutoff = self.model.predict(encoded_features)[0]
-            except:
+            except Exception:
                 predicted_cutoff = latest_cutoff.closing_rank
+
+            # Numeric hardening
+            try:
+                predicted_cutoff = float(predicted_cutoff)
+            except Exception:
+                predicted_cutoff = float(latest_cutoff.closing_rank)
+
+            if not np.isfinite(predicted_cutoff) or predicted_cutoff <= 0:
+                predicted_cutoff = float(latest_cutoff.closing_rank)
 
             # Calculate admission probability based on rank vs predicted cutoff
             rank_ratio = rank / predicted_cutoff if predicted_cutoff > 0 else 1
+
 
             # Calculate confidence score
             if rank_ratio <= 0.8:
@@ -307,7 +358,7 @@ class CollegePredictor:
                 'prediction_confidence': round(confidence, 3),
                 'predicted_chance': chance,
                 'predicted_cutoff': round(predicted_cutoff),
-                'actual_cutoff': latest_cutoff.closing_rank,
+                'current_cutoff': latest_cutoff.closing_rank,
                 'rank_difference': rank - latest_cutoff.closing_rank,
                 'exam_type': exam_type
             })
@@ -316,8 +367,16 @@ class CollegePredictor:
         chance_order = {'Very High': 5, 'High': 4, 'Medium': 3, 'Low': 2, 'Very Low': 1}
         results.sort(key=lambda x: (chance_order.get(x['predicted_chance'], 0), x['nirf_ranking'] or 999, -x['prediction_confidence']))
 
-        # Return all results with their respective chance levels
-        return results
+        # Filter to show only Medium, High, Very High chances (no Low, Very Low, Extremely Low)
+        filtered_results = [r for r in results if r['predicted_chance'] in ['Very High', 'High', 'Medium']]
+        
+        # If no good chances, still show some low chance colleges
+        if not filtered_results:
+            filtered_results = results[:10]
+        
+        # Don't deduplicate - show all college-branch combinations
+        # This ensures same college+branch shows same cutoff
+        return filtered_results[:50]
 
     def save_model(self, filename):
         """Save trained model to file"""
@@ -334,7 +393,8 @@ class CollegePredictor:
 
     def load_model(self, filepath):
         """Load model from file"""
-        loaded_data = joblib.load(filepath)
+        model_path = os.path.join(settings.MEDIA_ROOT, 'models', filepath)
+        loaded_data = joblib.load(model_path)
         self.model = loaded_data['model']
         self.scaler = loaded_data.get('scaler')
         self.label_encoders = loaded_data['label_encoders']

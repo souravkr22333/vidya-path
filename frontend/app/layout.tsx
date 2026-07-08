@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+// @ts-ignore: Side-effect CSS import - declaration for '*.css' may be missing in TS config
+import 'bootstrap/dist/css/bootstrap.min.css'
+// @ts-ignore: Side-effect CSS import - declaration for '*.css' may be missing in TS config
 import './globals.css'
 import { AuthProvider } from './context/AuthContext'
 import Navbar from './components/Navbar'
@@ -17,12 +20,13 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className='min-h-full'>
         <AuthProvider>
           <Navbar />
-          <div className="min-h-screen bg-gray-50">
+<div className="flex-1">
             {children}
           </div>
           <Footer />

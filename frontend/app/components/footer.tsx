@@ -4,7 +4,7 @@ import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/f
 
 export default function Footer() {
   return (
-    <footer className=" footer py-8 " >
+    <footer className=" footer py-8 mb-auto " >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
         
         {/* Top Section */}
@@ -34,11 +34,11 @@ export default function Footer() {
           {/* Social Media */}
           <div className="text-center">
             <h2 className="text-lg font-semibold text-white">Follow Us</h2>
-            <div className="flex  m-2 justify-between items-center ">
+            <div className="flex  justify-between items-center ">
               <a href="#" aria-label="Facebook" className="hover:text-white m-2 "><FaFacebookF /></a>
-              <a href="#" aria-label="Twitter" className="hover:text-white"><FaTwitter /></a>
-              <a href="#" aria-label="Instagram" className="hover:text-white"><FaInstagram /></a>
-              <a href="#" aria-label="LinkedIn" className="hover:text-white"><FaLinkedinIn /></a>
+              <a href="#" aria-label="Twitter" className="hover:text-white m-2"><FaTwitter /></a>
+              <a href="#" aria-label="Instagram" className="hover:text-white m-2"><FaInstagram /></a>
+              <a href="#" aria-label="LinkedIn" className="hover:text-white m-2"><FaLinkedinIn /></a>
             </div>
           </div>
         </div>

@@ -1,4 +1,6 @@
 from djongo import models
+from django.contrib.auth.models import User
+from django.db import models
 
 class College(models.Model):
     CATEGORY_CHOICES = [
@@ -45,18 +47,46 @@ class College(models.Model):
         return f"{self.name} - {self.branch}"
 
 class CutoffData(models.Model):
+    CATEGORY_CHOICES = [
+        ('GEN', 'General'),
+        ('OBC', 'OBC'),
+        ('SC', 'SC'),
+        ('ST', 'ST'),
+        ('EWS', 'EWS'),
+        ('PwD', 'PwD'),
+    ]
+
     college = models.ForeignKey(College, on_delete=models.CASCADE, related_name='cutoffs')
     year = models.IntegerField()
+    category = models.CharField(max_length=10, choices=CATEGORY_CHOICES, default='GEN')
     opening_rank = models.IntegerField(null=True, blank=True)
     closing_rank = models.IntegerField()
     exam_type = models.CharField(max_length=10, choices=[('MAINS', 'JEE Mains'), ('ADVANCED', 'JEE Advanced')])
 
     class Meta:
         db_table = 'cutoff_data'
-        unique_together = ['college', 'year', 'exam_type']
+        unique_together = ['college', 'year', 'exam_type', 'category']
 
     def __str__(self):
-        return f"{self.college.name} - {self.year} - {self.exam_type}"
+        return f"{self.college.name} - {self.year} - {self.exam_type} - {self.category}"
+
+class UserProfile(models.Model):
+    ROLE_CHOICES = [
+        ('class_12', 'Class 12'),
+        ('counselling', 'Counselling'),
+    ]
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    first_name = models.CharField(max_length=50, blank=True)
+    last_name = models.CharField(max_length=50, blank=True)
+    phone = models.CharField(max_length=15, blank=True)
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES)
+    image = models.ImageField(upload_to='profiles/', blank=True, null=True)
+
+    class Meta:
+        db_table = 'user_profiles'
+
+    def __str__(self):
+        return f"{self.user.username} - {self.get_role_display()}"
 
 class PredictionModel(models.Model):
     name = models.CharField(max_length=100)

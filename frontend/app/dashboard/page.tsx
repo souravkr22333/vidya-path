@@ -2,7 +2,7 @@
 import React from 'react'
 import PredictionForm from '../components/PredictionForm'
 import ResultsDisplay from '../components/ResultsDisplay'
-import { useState } from 'react'
+import { useState , useMemo , useCallback} from 'react'
 import { useAuth } from '../context/AuthContext'
 
 
@@ -14,10 +14,10 @@ export interface PredictionResult {
   nirf_ranking?: number
   prediction_confidence: number
   predicted_chance: string
-  current_cutoff?: number
-  predicted_cutoff?: number
-  rank_difference?: number
-  exam_type?: string
+  current_cutoff: number
+  predicted_cutoff: number
+  rank_difference: number
+  exam_type: string
 }
 
 function page() {
@@ -25,10 +25,13 @@ function page() {
      const { isAuthenticated, loading: authLoading } = useAuth()
       const [results, setResults] = useState<PredictionResult[]>([])
       const [loading, setLoading] = useState(false)
+      const [displayCount, setDisplayCount] = useState(8) // Show 8 colleges at a time
     
+      
 
-     const handlePrediction = async (formData: any) => {
+     const handlePrediction = useCallback( async (formData: any) => {
     setLoading(true)
+    setDisplayCount(8) // Reset to 8 when new search is made
     try {
       const token = localStorage.getItem('authToken')
       const response = await fetch('http://localhost:8000/api/predict/', {
@@ -36,9 +39,11 @@ function page() {
         headers: {
           'Content-Type': 'application/json',
           ...(token && { 'Authorization': `Token ${token}` }),
+          
         },
         body: JSON.stringify(formData),
       })
+      console.log(Response)
 
       if (response.ok) {
         const data = await response.json()
@@ -52,7 +57,15 @@ function page() {
     } finally {
       setLoading(false)
     }
+  }, [ setResults, setLoading, setDisplayCount])
+  
+  const handleShowMore = () => {
+    setDisplayCount(prev => prev + 8) // Show 8 more colleges
   }
+  
+  // Get displayed results based on displayCount
+  const displayedResults = results.slice(0, displayCount)
+  const hasMore = results.length > displayCount
   
   
   if (authLoading) {
@@ -69,8 +82,9 @@ function page() {
 
   return (
      
-<main className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100">
-      <div className="container mx-auto px-4 py-8">
+<main className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200  p-2  lg:px-8 md:px-8">
+      <div className=" gap-8 items-start">
+       {/* input panel */}
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-5xl font-bold  from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent mb-4 animate-fade-in">
@@ -81,17 +95,27 @@ function page() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-1">
-              <div className="form-card animate-fade-in delay-300">
+          <div className="w-full">
+            <div className=" rounded-3xl md:p-8 shadow-lg shadow-blue-400 mb-5">
+              <div className="form-card md:p-15 p-3">
                 <PredictionForm onSubmit={handlePrediction} loading={loading} />
               </div>
             </div>
 
-            <div className="lg:col-span-2">
-              <ResultsDisplay results={results} loading={loading} />
+            <div className=" rounded-3xl md:p-8 shadow-lg shadow-blue-400 mt-5">
+              
+              <ResultsDisplay 
+                results={displayedResults} 
+                loading={loading} 
+                totalResults={results.length}
+                onShowMore={handleShowMore}
+                hasMore={hasMore}
+              />
+              
             </div>
-          </div>
+            </div>
+
+        
         </div>
       </div>
     </main>
